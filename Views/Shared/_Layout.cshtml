@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="tr" class="h-100">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Yazılım Günlüğüm</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #000000; 
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+        }
+  
+        .text-accent {
+            color: #00d4ff !important;
+            text-shadow: 0 0 10px rgba(0,212,255,0.5);
+        }
+
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.95) !important;
+            border-bottom: 1px solid #222;
+            padding: 1.2rem 0;
+        }
+
+        .nav-link {
+            color: #ffffff !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+            .nav-link:hover {
+                color: #00d4ff !important;
+            }
+
+        footer {
+            background: #050505;
+            border-top: 1px solid #111;
+            padding: 3rem 0;
+            color: #ffffff;
+        }
+   
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 5px;
+        }
+  
+        #neler-apiyorum .card, #neler-apiyorum div[style*="background: #0a0a0a"] {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+            #neler-apiyorum .card:hover, #neler-apiyorum div[style*="background: #0a0a0a"]:hover {
+                background-color: #00d4ff !important; 
+                transform: translateY(-10px);
+                box-shadow: 0 10px 20px rgba(0, 212, 255, 0.4); 
+            }
+                #neler-apiyorum .card:hover *, #neler-apiyorum div[style*="background: #0a0a0a"]:hover * {
+                    color: #000000 !important;
+                    opacity: 1 !important; 
+                }
+        .custom-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+            .custom-card:hover {
+                background-color: #00d4ff !important;
+                transform: translateY(-15px); 
+                box-shadow: 0 15px 30px rgba(0, 212, 255, 0.5);
+                border-color: #00d4ff !important;
+            }
+                .custom-card:hover * {
+                    color: #000000 !important;
+                    opacity: 1 !important;
+                }
+        .text-accent {
+            color: #00d4ff !important;
+        }
+        .btn-primary.px-5 {
+            transition: all 0.3s ease-in-out;
+            border: 2px solid #00d4ff !important; 
+            position: relative;
+            overflow: hidden;
+        }
+            .btn-primary.px-5:hover {
+                background-color: transparent !important; 
+                color: #00d4ff !important;
+                box-shadow: 0 0 20px rgba(0, 212, 255, 0.6); 
+                transform: scale(1.05);
+            }
+        .btn-outline-light:hover {
+            border-color: #00d4ff !important;
+            color: #00d4ff !important;
+            background-color: rgba(0, 212, 255, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column h-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-extrabold fs-3" asp-controller="Home" asp-action="Index">
+                KİŞİSEL<span class="text-accent">BLOG</span>.
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Hakkimda" asp-action="Index">Hakkımda</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Hizmetler" asp-action="Index">Hizmetler</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Projeler" asp-action="Index">Projeler</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Blog" asp-action="Index">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Iletisim" asp-action="Index">İletişim</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <h5 class="fw-bold mb-3">Yazılım Yolculuğu 2026</h5>
+            <p class="mb-0 opacity-75">ASP.NET Core MVC Projesi</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
